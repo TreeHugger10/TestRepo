@@ -1,0 +1,25 @@
+{
+  "region_signed_power_fractions": {
+    "LN": 0.8447423899130376,
+    "SiO2_upper": 0.05774398708681551,
+    "HfO2_upper": 0.04520726772982748,
+    "BOX": 0.04656201830337212,
+    "Si": 6.529490518256466e-24,
+    "Au_signal": 2.427292653560224e-10,
+    "Au_ground": 2.4272926534829084e-10,
+    "air": 0.005744336481488322
+  },
+  "region_E2_fractions": {
+    "LN": 0.8332936921136788,
+    "SiO2_upper": 0.06652849654105718,
+    "HfO2_upper": 0.04645331222341123,
+    "BOX": 0.04699410185892231,
+    "Si": 6.5037696196817966e-24,
+    "Au_signal": 5.738268414053326e-10,
+    "Au_ground": 5.738268413767603e-10,
+    "air": 0.006730396115276642
+  },
+  "Au_index_real": 0.5301021271884777,
+  "Au_index_imag": 10.812053392133508,
+  "loss_scope": "Modal and bulk-Au cell-weighted absorption estimates only; no optical-loss convergence certification"
+}

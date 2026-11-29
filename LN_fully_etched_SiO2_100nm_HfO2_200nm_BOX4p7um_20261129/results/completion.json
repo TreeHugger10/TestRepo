@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "wavelength_points": 10,
+  "all_step_checks_passed": true,
+  "original_files_unchanged": true,
+  "SiO2_inner_thickness_nm": 100,
+  "HfO2_outer_thickness_nm": 200,
+  "total_coating_thickness_nm": 300,
+  "fully_etched_LN_height_nm": 600,
+  "BOX_um": 4.7,
+  "open_boundary_loss_certification": false
+}

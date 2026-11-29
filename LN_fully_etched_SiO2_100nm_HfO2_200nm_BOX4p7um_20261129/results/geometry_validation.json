@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "w1p2",
+    "LN_height_nm": 600,
+    "SiO2_inner_normal_thickness_nm": 100,
+    "HfO2_outer_normal_thickness_nm": 200,
+    "BOX_um": 4.7,
+    "passed": true
+  },
+  {
+    "tag": "w1p6",
+    "LN_height_nm": 600,
+    "SiO2_inner_normal_thickness_nm": 100,
+    "HfO2_outer_normal_thickness_nm": 200,
+    "BOX_um": 4.7,
+    "passed": true
+  }
+]

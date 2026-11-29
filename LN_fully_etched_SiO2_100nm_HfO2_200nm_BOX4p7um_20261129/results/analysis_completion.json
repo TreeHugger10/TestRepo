@@ -1,0 +1,13 @@
+{
+  "optical_analysis_complete": true,
+  "normalized_MAT_roundtrip_passed": true,
+  "one_watt_power_passed": true,
+  "geometric_region_areas_passed": true,
+  "region_power_and_E2_sums_passed": true,
+  "EO_kernels_exported": true,
+  "physical_RF_overlap_calculated": false,
+  "physical_VpiL_calculated": false,
+  "RF_impedance_calculated": false,
+  "RF_velocity_matching_calculated": false,
+  "pending_RF_inputs": "Matching bilayer RF fields per terminal volt, RF material data and full LN EO tensor required"
+}

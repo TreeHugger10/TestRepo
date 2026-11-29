@@ -1,0 +1,15 @@
+{
+  "wavelength_m": 1.55e-06,
+  "layer_order": "LN -> SiO2 100 nm -> HfO2 200 nm -> air",
+  "optical_LN_index_MODE_xyz": [
+    2.138839,
+    2.212639,
+    2.212639
+  ],
+  "SiO2_optical_n_fixed": 1.444,
+  "HfO2_optical_n_fixed": 2.056,
+  "Si_optical_n_fixed": 3.476,
+  "Au_optical_database": "Au (Gold) - Johnson and Christy",
+  "RF_permittivity_and_loss": "NOT PROVIDED; do not substitute optical n squared",
+  "EO_tensor": "NOT PROVIDED; must specify full tensor, domain, source and frequency convention"
+}

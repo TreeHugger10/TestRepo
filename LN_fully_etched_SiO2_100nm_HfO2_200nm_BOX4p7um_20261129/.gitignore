@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.lms
+*.gz.part*
+rf_results/
+hfss_inputs/*.npz
+hfss_inputs/*.npy

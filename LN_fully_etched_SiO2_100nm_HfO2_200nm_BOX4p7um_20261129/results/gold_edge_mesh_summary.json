@@ -1,0 +1,20 @@
+[
+  {
+    "tag": "w1p2",
+    "width_um": 1.2,
+    "edge_5nm_attenuation_dB_cm": 2.1984128832962387e-05,
+    "edge_2p5nm_attenuation_dB_cm": 2.140160487157849e-05,
+    "relative_difference": 0.027218704619553658,
+    "edge_mesh_5percent_consistency_passed": true,
+    "open_boundary_loss_certified": false
+  },
+  {
+    "tag": "w1p6",
+    "width_um": 1.5999999999999999,
+    "edge_5nm_attenuation_dB_cm": 4.197112842543371e-05,
+    "edge_2p5nm_attenuation_dB_cm": 4.0858817626322056e-05,
+    "relative_difference": 0.02722327428278491,
+    "edge_mesh_5percent_consistency_passed": true,
+    "open_boundary_loss_certified": false
+  }
+]

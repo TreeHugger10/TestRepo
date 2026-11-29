@@ -1,0 +1,17 @@
+{
+  "tag": "w1p2",
+  "width_um": 1.2,
+  "Au_edge_dx_nm": 5.0,
+  "Au_edge_dy_nm": 10.0,
+  "wavelength_nm": 1550,
+  "native_mode": 10,
+  "neff_real": 1.9243881596591232,
+  "neff_imag": 6.24376836991154e-11,
+  "TE_fraction": 0.9978270634216156,
+  "LN_E2_fraction_nodal": 0.8090943824679171,
+  "x_centroid_m": 1.9999999999999083e-05,
+  "correlation": 0.9999999979607004,
+  "modeled_modal_attenuation_dB_cm": 2.1984128832962387e-05,
+  "solver_boundaries": "Metal inherited; open-boundary loss not certified",
+  "group_index_recomputed_on_this_grid": false
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "tag": "w1p2",
+    "width_um": 1.2,
+    "neff_real": 1.9797586412412067,
+    "neff_imag": 2.364741059964255e-09,
+    "group_index": 2.230235223995107,
+    "TE_fraction": 0.9974144018049023,
+    "LN_power_fraction_cellweighted": 0.7438163828331759,
+    "LN_power_fraction_nodal": 0.7429302760239321,
+    "effective_area_E2_um2": 1.0859844627534982,
+    "normalized_forward_power_W": 1.0,
+    "raw_forward_power_W": 1.5007580974311895e-15,
+    "LN_polygon_area_m2": 8.164617092752052e-13,
+    "LN_integrated_area_m2": 8.16461709275205e-13,
+    "native_grid_shape": [
+      690,
+      567
+    ],
+    "source_raw_fields_sha256": "7236971ca9d243f1f0c45ec6f89e4dee1bc69599db2b5ed898c93d53a5fd17ef",
+    "optical_mat": "optical_fields/w1p2_PRIMARY_conformal300nm_BOX4p7um_1550nm.mat",
+    "optical_mat_sha256": "cf459068473254503e1dc5837f859939ee525fe6795199d1c3e6de9a14d91f1d"
+  },
+  {
+    "tag": "w1p6",
+    "width_um": 1.5999999999999999,
+    "neff_real": 1.9929148109785069,
+    "neff_imag": 5.429741458958145e-09,
+    "group_index": 2.2213647101641465,
+    "TE_fraction": 0.9978962132487963,
+    "LN_power_fraction_cellweighted": 0.7608180317156547,
+    "LN_power_fraction_nodal": 0.7598642298246745,
+    "effective_area_E2_um2": 1.2690031017771246,
+    "normalized_forward_power_W": 1.0,
+    "raw_forward_power_W": 1.7912139548009253e-15,
+    "LN_polygon_area_m2": 1.0564617092752028e-12,
+    "LN_integrated_area_m2": 1.0564617092752028e-12,
+    "native_grid_shape": [
+      731,
+      567
+    ],
+    "source_raw_fields_sha256": "b6f7a92f524eb3d477101977212ee91a0c3aab953f5437bae1c0024f8be2af5f",
+    "optical_mat": "optical_fields/w1p6_PRIMARY_conformal300nm_BOX4p7um_1550nm.mat",
+    "optical_mat_sha256": "30ffa769f503a5062ebc8b46305ac3d86289215b267feece5460b232cb2d1c05"
+  }
+]

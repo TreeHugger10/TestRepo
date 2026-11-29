@@ -1,0 +1,13 @@
+{
+  "optical_wavelength_points": 10,
+  "wavelength_step_checks_passed": true,
+  "layer_geometry_and_material_probe_checks_passed": true,
+  "one_watt_MAT_roundtrip_passed": true,
+  "regional_area_and_power_checks_passed": true,
+  "optical_EO_kernel_synthetic_validation_passed": true,
+  "analytic_EO_synthetic_tests_passed": true,
+  "RF_interface_synthetic_tests_passed": true,
+  "gold_edge_5percent_consistency_passed": true,
+  "open_boundary_device_loss_certified": false,
+  "actual_RF_overlap_VpiL_impedance_and_velocity_matching_calculated": false
+}

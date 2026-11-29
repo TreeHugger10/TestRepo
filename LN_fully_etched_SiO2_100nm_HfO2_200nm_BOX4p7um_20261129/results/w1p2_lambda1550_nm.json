@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "tag": "w1p2",
+  "width_um": 1.2,
+  "SiO2_inner_thickness_nm": 100,
+  "HfO2_outer_thickness_nm": 200,
+  "total_coating_thickness_nm": 300,
+  "BOX_um": 4.7,
+  "wavelength_nm": 1550,
+  "seed": 1.9497586412412067,
+  "returned_modes": 20,
+  "runner_up_correlation": 1.357892544564578e-25,
+  "reference": "300 nm HfO2-only primary",
+  "LN_index_xyz_real": [
+    2.138839,
+    2.212639,
+    2.212639
+  ],
+  "native_mode": 10,
+  "neff_real": 1.9243877557662559,
+  "neff_imag": 4.5397800924918966e-10,
+  "TE_fraction": 0.9978270679357495,
+  "LN_E2_fraction_nodal": 0.8090964168005691,
+  "x_centroid_m": 1.999999999999926e-05,
+  "correlation": 0.9577003814503708,
+  "material_map_checks": {
+    "ridge": 2.138839,
+    "inner_top_SiO2": 1.444,
+    "outer_top_HfO2": 2.056,
+    "air_above": 1.0,
+    "inner_floor_SiO2": 1.444,
+    "outer_floor_HfO2": 2.056,
+    "air_above_floor": 1.0,
+    "BOX": 1.444,
+    "Si": 3.476,
+    "inner_side_SiO2": 1.444,
+    "outer_side_HfO2": 2.056,
+    "air_outside_side": 1.0
+  }
+}

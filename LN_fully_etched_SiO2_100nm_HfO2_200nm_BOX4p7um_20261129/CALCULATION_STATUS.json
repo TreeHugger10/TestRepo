@@ -1,0 +1,21 @@
+{
+  "optical_mode_calculations_complete": true,
+  "group_index_wavelength_checks_passed": true,
+  "optical_power_area_and_polarization_complete": true,
+  "normalized_complex_optical_fields_exported": true,
+  "optical_EO_kernels_exported": true,
+  "actual_RF_fields_available": false,
+  "actual_EO_tensor_available": false,
+  "physical_RF_optical_overlap_calculated": false,
+  "physical_VpiL_calculated": false,
+  "RF_impedance_calculated": false,
+  "RF_propagation_index_and_loss_calculated": false,
+  "RF_velocity_matching_calculated": false,
+  "all_requested_calculations_complete": false,
+  "needed_to_finish": [
+    "Matching RF/electrostatic E-fields per terminal volt for the new bilayer geometry",
+    "RF material tensors/losses and semiconductor/conductor properties",
+    "Full LN EO tensor and crystal-domain polarity",
+    "Ports/drive convention, physical substrate and RF length for traveling-wave response"
+  ]
+}

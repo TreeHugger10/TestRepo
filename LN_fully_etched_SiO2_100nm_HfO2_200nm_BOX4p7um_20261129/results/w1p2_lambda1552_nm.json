@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "tag": "w1p2",
+  "width_um": 1.2,
+  "SiO2_inner_thickness_nm": 100,
+  "HfO2_outer_thickness_nm": 200,
+  "total_coating_thickness_nm": 300,
+  "BOX_um": 4.7,
+  "wavelength_nm": 1552,
+  "seed": 1.9243877557662559,
+  "returned_modes": 20,
+  "runner_up_correlation": 1.4232390571766738e-26,
+  "reference": "100 nm SiO2 / 200 nm HfO2 bilayer 1550 nm primary",
+  "LN_index_xyz_real": [
+    2.138810991025157,
+    2.212602988475208,
+    2.212602988475208
+  ],
+  "native_mode": 10,
+  "neff_real": 1.9239928213546014,
+  "neff_imag": 4.640259582378673e-10,
+  "TE_fraction": 0.9978234217908905,
+  "LN_E2_fraction_nodal": 0.8086074689549112,
+  "x_centroid_m": 2.0000000000000432e-05,
+  "correlation": 0.9999993959985151
+}
