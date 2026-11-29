@@ -1,0 +1,806 @@
+# Common-domain stem-width comparison:5um stems.
+# One1550nm solve.
+# WG1; lowergap5um; uppergap3um.
+# Signal/ground caps32/51.5um; Ti10nm/Au700nm.
+# Loads the untouched original SW2 parent.
+# Same physicalx[-10,+10]um window and mesh settings as SW4.
+
+root="/home/prathersim/Documents/Adnan/newSimulation_10.11.26";
+
+reference_file=root+"/STEM_WG1_MESH_C7p5_E5_T0p625_1550_R1_FIELDS.mat";
+parent_project=root+"/STEM_WG1_MESH_C7p5_E5_T0p625_1550_R1.lms";
+
+requested_width_um=1;
+stem_width_um=5;
+run_group_index=0;
+trial_modes=12;
+
+function ngw(nodes,lo,hi) {
+    n=length(nodes);
+    w=matrix(n,1);
+
+    for (j=1:n) {
+        a=nodes(j);
+        b=nodes(j);
+
+        if (j>1) {
+            a=(nodes(j-1)+nodes(j))/2;
+        }
+
+        if (j<n) {
+            b=(nodes(j)+nodes(j+1))/2;
+        }
+
+        w(j)=max([0,min([b,hi])-max([a,lo])]);
+    }
+
+    return w;
+}
+
+function nglt(lam) {
+    u=lam*1e6;
+
+    no=sqrt(4.51224+.0847522/(u^2-.19876^2)-.0239046*u^2);
+    ne=sqrt(4.52999+.0844313/(u^2-.20344^2)-.0237909*u^2);
+
+    return [ne,no,no];
+}
+
+function ngsample(ef,qx,qy) {
+    s=struct;
+
+    s.ex=interp(pinch(ef.Ex),pinch(ef.x),pinch(ef.y),qx,qy);
+    s.ey=interp(pinch(ef.Ey),pinch(ef.x),pinch(ef.y),qx,qy);
+    s.ez=interp(pinch(ef.Ez),pinch(ef.x),pinch(ef.y),qx,qy);
+
+    return s;
+}
+
+function ngcorr(a,b,qx,qy) {
+    na=integrate2(
+        abs(a.ex)^2+abs(a.ey)^2+abs(a.ez)^2,
+        1:2,qx,qy);
+
+    nb=integrate2(
+        abs(b.ex)^2+abs(b.ey)^2+abs(b.ez)^2,
+        1:2,qx,qy);
+
+    if ((na<=0)|(nb<=0)) {
+        return 0;
+    }
+
+    ab=integrate2(
+        a.ex*conj(b.ex)+a.ey*conj(b.ey)+a.ez*conj(b.ez),
+        1:2,qx,qy);
+
+    return abs(ab)^2/(na*nb);
+}
+
+if (fileexists(reference_file)==0) {
+    ?"STOP: refined WG1 stem reference is missing:";
+    ?reference_file;
+    break;
+}
+
+matlabload(reference_file);
+
+reference_neff=eo_neff;
+reference_modal_loss=eo_loss_dB_cm;
+input_project=parent_project;
+
+if ((abs(eo_ridge_width_m-requested_width_um*1e-6)>1e-12)
+    |(abs(eo_gap_m-5e-6)>1e-12)
+    |(abs(eo_lambda_m-1550e-9)>1e-13)
+    |(eo_axis_mapping!="optical_x=crystal_Z,optical_y=crystal_X,optical_z=crystal_Y")) {
+    ?"STOP: reference width, wavelength, lower gap or axes mismatch.";
+    break;
+}
+
+qx=linspace(-2.4e-6,2.4e-6,241);
+qy=linspace(-.45e-6,1.2e-6,166);
+
+tracking_ref=struct;
+tracking_ref.ex=interp(eo_ex,eo_x_m,eo_y_m,qx,qy);
+tracking_ref.ey=interp(eo_ey,eo_x_m,eo_y_m,qx,qy);
+tracking_ref.ez=interp(eo_ez,eo_x_m,eo_y_m,qx,qy);
+
+if (fileexists(input_project)==0) {
+    ?"STOP: missing saved real-seed project:";
+    ?input_project;
+    break;
+}
+
+load(input_project);
+
+if ((getnamednumber("LT_ridge")!=1)
+    |(getnamednumber("Cap_Au_2")!=1)) {
+    ?"STOP: unexpected model.";
+    break;
+}
+
+if ((abs(getnamed("LT_ridge","x span")-1e-6)>1e-12)
+    |(abs(getnamed("Cap_Au_2","y min")-610e-9)>1e-12)
+    |(abs(getnamed("Cap_Au_2","y max")-1310e-9)>1e-12)
+    |(abs(getnamed("mesh_core","dx")-7.5e-9)>1e-15)
+    |(abs(getnamed("mesh_metal_2_1","dx")-5e-9)>1e-15)
+    |(abs(getnamed("mesh_Ti_cap","dy")-.625e-9)>1e-15)) {
+    ?"STOP: unexpected geometry or mesh.";
+    break;
+}
+
+# Require original2um stems and unchanged upper caps.
+
+geometry_ok=1;
+
+for (side=1:2) {
+    suffix=num2str(side,"%.0f");
+
+    names={
+        "Stem_Ti_",
+        "Stem_Au_",
+        "Cap_Ti_outer_",
+        "Cap_Ti_inner_",
+        "Cap_Au_"
+    };
+
+    for (j=1:5) {
+        if (getnamednumber(names{j}+suffix)!=1) {
+            geometry_ok=0;
+        }
+    }
+}
+
+if (geometry_ok==0) {
+    ?"STOP: original stem/cap objects are missing.";
+    break;
+}
+
+if ((abs(getnamed("Stem_Ti_1","x max")+2.5e-6)>1e-12)
+    |(abs(getnamed("Stem_Ti_2","x min")-2.5e-6)>1e-12)
+    |(abs(getnamed("Stem_Ti_1","x span")-2e-6)>1e-12)
+    |(abs(getnamed("Stem_Ti_2","x span")-2e-6)>1e-12)
+    |(abs(getnamed("Cap_Au_1","x max")+1.5e-6)>1e-12)
+    |(abs(getnamed("Cap_Au_2","x min")-1.5e-6)>1e-12)
+    |(abs(getnamed("Cap_Au_1","x span")-32e-6)>1e-12)
+    |(abs(getnamed("Cap_Au_2","x span")-51.5e-6)>1e-12)
+    |((stem_width_um!=2)&(stem_width_um!=3)
+        &(stem_width_um!=4)&(stem_width_um!=5))) {
+    ?"STOP: source stem gap/width or cap dimensions mismatch.";
+    break;
+}
+
+# Save a separate project before editing.
+
+serial=1;
+collision=1;
+
+for (0;collision;0) {
+    run_base=root+"/STEM_SW"+num2str(stem_width_um,"%.0f")
+        +"_WG1_GL5_GU3_X10_COMMON_R"+num2str(serial,"%.0f");
+
+    collision=fileexists(run_base+".lms")
+        |fileexists(run_base+".mat")
+        |fileexists(run_base+"_FIELDS.mat")
+        |fileexists(run_base+"_GEOMETRY.mat");
+
+    if (collision) {
+        serial=serial+1;
+    }
+}
+
+eo_source_project=run_base+".lms";
+field_file=run_base+"_FIELDS.mat";
+
+save(eo_source_project);
+switchtolayout;
+
+# Widen stems outward only.
+# Inner stem edges remain at+-2.5um.
+# Upper cap edges remain at+-1.5um.
+
+for (side=1:2) {
+    suffix=num2str(side,"%.0f");
+
+    a=getnamed("Cap_Au_"+suffix,"x min");
+    b=getnamed("Cap_Au_"+suffix,"x max");
+
+    s0=-2.5e-6-stem_width_um*1e-6;
+    s1=-2.5e-6;
+    outer_edge=s0;
+
+    if (side==2) {
+        s0=2.5e-6;
+        s1=2.5e-6+stem_width_um*1e-6;
+        outer_edge=s1;
+    }
+
+    setnamed("Stem_Ti_"+suffix,"x min",s0);
+    setnamed("Stem_Ti_"+suffix,"x max",s1);
+    setnamed("Stem_Au_"+suffix,"x min",s0);
+    setnamed("Stem_Au_"+suffix,"x max",s1);
+
+    # Cap Ti exists outside the stem footprint only.
+
+    setnamed("Cap_Ti_outer_"+suffix,"x min",a);
+    setnamed("Cap_Ti_outer_"+suffix,"x max",s0);
+    setnamed("Cap_Ti_inner_"+suffix,"x min",s1);
+    setnamed("Cap_Ti_inner_"+suffix,"x max",b);
+
+    # Original+-4.5um mesh regions remain fixed.
+}
+
+# Common enlarged domain and material support.
+
+eo_common_domain_half_m=10e-6;
+eo_material_support_half_m=11e-6;
+
+setnamed("FDE","x min",-eo_common_domain_half_m);
+setnamed("FDE","x max",eo_common_domain_half_m);
+setnamed("FDE","mesh cells x",200);
+
+wide_objects={
+    "Si_handle_optical",
+    "BOX",
+    "LT_slab",
+    "Oxide_slab_coating",
+    "mesh_Ti_floor",
+    "mesh_Ti_cap"
+};
+
+for (j=1:length(wide_objects)) {
+    setnamed(wide_objects{j},"x min",-eo_material_support_half_m);
+    setnamed(wide_objects{j},"x max",eo_material_support_half_m);
+}
+
+# Same candidate outer-edge mesh regions for every stem width.
+
+eo_fixed_outer_edge_mesh_centers_m=[4.5,5.5,6.5,7.5]*1e-6;
+
+for (side=1:2) {
+    sign_side=2*side-3;
+
+    for (j=2:4) {
+        edge_position=sign_side*eo_fixed_outer_edge_mesh_centers_m(j);
+
+        addmesh;
+
+        set("name","mesh_common_outer_"
+            +num2str(side,"%.0f")+"_"+num2str(j,"%.0f"));
+
+        set("x min",edge_position-.15e-6);
+        set("x max",edge_position+.15e-6);
+        set("y min",250e-9);
+        set("y max",1360e-9);
+        set("z",0);
+        set("z span",1e-6);
+        set("override x mesh",1);
+        set("override y mesh",1);
+        set("override z mesh",0);
+        set("dx",5e-9);
+        set("dy",5e-9);
+    }
+}
+
+eo_stem_outer_edge_m=(2.5+stem_width_um)*1e-6;
+
+eo_outer_stem_to_physical_boundary_m=
+    eo_common_domain_half_m-eo_stem_outer_edge_m;
+
+if (eo_outer_stem_to_physical_boundary_m<2.5e-6-1e-15) {
+    ?"STOP: insufficient common-domain clearance.";
+    break;
+}
+
+new_half=500e-9;
+
+eo_ridge_width_m=1e-6;
+eo_gap_m=5e-6;
+eo_upper_gap_m=3e-6;
+eo_stem_width_m=stem_width_um*1e-6;
+eo_cladding_m=300e-9;
+eo_Ti_thickness_m=10e-9;
+eo_upper_Au_thickness_m=700e-9;
+eo_metal_height_above_slab_m=1010e-9;
+eo_signal_width_m=32e-6;
+eo_ground_width_m=51.5e-6;
+eo_under_stem_oxide_m=0;
+eo_metal_bottom_m=300e-9;
+
+eo_stem_sweep_direction="OUTWARD_FIXED_INNER_EDGES";
+
+eo_axis_mapping="optical_x=crystal_Z,optical_y=crystal_X,optical_z=crystal_Y";
+
+eo_lt_bounds_m=[
+    getnamed("LT_slab","x min"),getnamed("LT_slab","x max"),0,300e-9;
+    -new_half,new_half,300e-9,600e-9
+];
+
+eo_physical_bounds_m=[
+    getnamed("FDE","x min"),getnamed("FDE","x max"),
+    getnamed("FDE","y min"),getnamed("FDE","y max")
+];
+
+eo_electrode_configuration="RECESSED_STEM_GL5_GU3_SW"
+    +num2str(stem_width_um,"%.0f")
+    +"_OX300_AUCAP700_TI10_X10_COMMON";
+
+eo_metal_columns="material_code_1Ti_2Au,xmin_m,xmax_m,ymin_m,ymax_m";
+eo_metal_rectangles_m=matrix(10,5);
+
+for (side=1:2) {
+    suffix=num2str(side,"%.0f");
+
+    names={
+        "Stem_Ti_",
+        "Stem_Au_",
+        "Cap_Ti_outer_",
+        "Cap_Ti_inner_",
+        "Cap_Au_"
+    };
+
+    codes=[1,2,1,1,2];
+
+    for (j=1:5) {
+        obj=names{j}+suffix;
+
+        eo_metal_rectangles_m((side-1)*5+j,1:5)=[
+            codes(j),
+            getnamed(obj,"x min"),getnamed(obj,"x max"),
+            getnamed(obj,"y min"),getnamed(obj,"y max")
+        ];
+    }
+}
+
+if ((abs(getnamed("Stem_Ti_2","x min")
+        -getnamed("Stem_Ti_1","x max")-5e-6)>1e-12)
+    |(abs(getnamed("Stem_Ti_1","x min")+eo_stem_outer_edge_m)>1e-12)
+    |(abs(getnamed("Stem_Ti_2","x max")-eo_stem_outer_edge_m)>1e-12)) {
+    ?"STOP: fixed-gap stem widening failed.";
+    break;
+}
+
+matlabsave(run_base+"_GEOMETRY.mat",
+    eo_metal_rectangles_m,eo_metal_columns,
+    eo_ridge_width_m,eo_gap_m,eo_upper_gap_m,
+    eo_stem_width_m,eo_cladding_m,
+    eo_signal_width_m,eo_ground_width_m,
+    eo_Ti_thickness_m,eo_upper_Au_thickness_m,
+    eo_lt_bounds_m,eo_physical_bounds_m,eo_axis_mapping,
+    eo_electrode_configuration,eo_under_stem_oxide_m,
+    eo_metal_bottom_m,eo_stem_sweep_direction,parent_project,
+    eo_common_domain_half_m,eo_material_support_half_m,
+    eo_fixed_outer_edge_mesh_centers_m,
+    eo_outer_stem_to_physical_boundary_m);
+
+lt_material=getnamed("LT_ridge","material");
+
+eo_core_mesh_requested_m=getnamed("mesh_core","dx");
+eo_metal_edge_mesh_requested_m=getnamed("mesh_metal_2_1","dx");
+eo_Ti_vertical_mesh_requested_m=getnamed("mesh_Ti_cap","dy");
+
+wavelengths=[1550]*1e-9;
+point_count=1;
+
+point_table=matrix(point_count,9);
+point_valid=matrix(point_count,1);
+lt_tensor_table=matrix(point_count,3);
+
+point_columns="lambda_nm,native_mode,neff_real,neff_imag,TE_fraction,E_correlation,local_E2_fraction,power_W,modal_loss_dB_cm";
+
+candidate_columns="native_mode,neff_real,neff_imag,TE_fraction,E_correlation,local_E2_fraction,power_W,eligible";
+
+eo_group_index=0;
+eo_group_index_available=0;
+eo_optical_loss_converged=0;
+eo_optical_mesh_converged=0;
+eo_domain_converged=0;
+eo_PML_converged=0;
+eo_single_mode_certified=0;
+eo_diagnostic_only=1;
+center_tracking_pass=0;
+
+format long;
+
+for (point=1:point_count) {
+    switchtolayout;
+    select("FDE");
+
+    set("x min bc","PML");
+    set("x max bc","PML");
+    set("y min bc","PML");
+    set("y max bc","PML");
+
+    lt_tensor=nglt(wavelengths(point));
+
+    setmaterial(lt_material,"Refractive Index",transpose(lt_tensor));
+    setmaterial(lt_material,"Imaginary Refractive Index",[0;0;0]);
+
+    select("FDE");
+
+    setanalysis("wavelength",wavelengths(point));
+    setanalysis("solver algorithm","E and H");
+    setanalysis("use single precision",0);
+    setanalysis("track current mode",0);
+    setanalysis("search","near n");
+    setanalysis("use max index",0);
+    setanalysis("number of trial modes",trial_modes);
+    setanalysis("n",real(reference_neff));
+    setanalysis("calculate group index",0);
+
+    if (point==1) {
+        save(eo_source_project);
+    }
+
+    ?"Solving wavelength (nm), purely real search seed:";
+    ?[wavelengths(point)*1e9,real(reference_neff)];
+
+    correlation_threshold=.99;
+
+    if (point==1) {
+        correlation_threshold=.90;
+    }
+
+    mode_count=findmodes;
+    candidates=matrix(max([1,mode_count]),8);
+
+    best_id=0;
+    best_score=-1;
+    runner_score=-1;
+
+    if (point==1) {
+        save(eo_source_project);
+    }
+
+    for (m=1; m<=mode_count; m=m+1) {
+        candidate_mode_path="::model::FDE::data::mode"
+            +num2str(m,"%.0f");
+
+        if (havedata(candidate_mode_path,"neff")==0) {
+            candidate_mode_path="FDE::data::mode"
+                +num2str(m,"%.0f");
+        }
+
+        if (havedata(candidate_mode_path,"neff")) {
+            ni=pinch(getdata(candidate_mode_path,"neff"));
+            te=pinch(getdata(candidate_mode_path,"TE polarization fraction"));
+
+            candidates(m,1:4)=[m,real(ni),imag(ni),te];
+
+            if ((abs(real(ni)-real(reference_neff))<.03)
+                &(te>.95)
+                &haveresult(candidate_mode_path,"E")
+                &haveresult(candidate_mode_path,"H")) {
+
+                ef=getresult(candidate_mode_path,"E");
+                hf=getresult(candidate_mode_path,"H");
+
+                x=pinch(ef.x);
+                y=pinch(ef.y);
+                ex=pinch(ef.Ex);
+                ey=pinch(ef.Ey);
+                ez=pinch(ef.Ez);
+                hx=pinch(hf.Hx);
+                hy=pinch(hf.Hy);
+
+                e2=abs(ex)^2+abs(ey)^2+abs(ez)^2;
+
+                wx=ngw(x,eo_physical_bounds_m(1),eo_physical_bounds_m(2));
+                wy=ngw(y,eo_physical_bounds_m(3),eo_physical_bounds_m(4));
+                w=meshgridx(wx,wy)*meshgridy(wx,wy);
+
+                lx=ngw(x,-2.4e-6,2.4e-6);
+                ly=ngw(y,-.45e-6,1.2e-6);
+                lw=meshgridx(lx,ly)*meshgridy(lx,ly);
+
+                local_fraction=sum(e2*lw)/sum(e2*w);
+                power=.5*sum(real(ex*conj(hy)-ey*conj(hx))*w);
+
+                field_correlation=ngcorr(
+                    tracking_ref,ngsample(ef,qx,qy),qx,qy);
+
+                eligible=(local_fraction>.90)
+                    &(field_correlation>=correlation_threshold)
+                    &finite(power)&(power>0);
+
+                candidates(m,5:8)=[
+                    field_correlation,local_fraction,power,eligible
+                ];
+
+                if (eligible) {
+                    if (field_correlation>best_score) {
+                        runner_score=best_score;
+                        best_score=field_correlation;
+                        best_id=m;
+                    } else {
+                        runner_score=max([runner_score,field_correlation]);
+                    }
+                }
+            }
+        }
+    }
+
+    audit_file=run_base+"_P"+num2str(point,"%.0f")+".mat";
+
+    matlabsave(audit_file,
+        candidates,candidate_columns,best_id,best_score,
+        runner_score,mode_count,wavelengths,point,lt_tensor);
+
+    if ((best_id==0)|(best_score-runner_score<.005)) {
+        ?"STOP: no unique ridge-localized tracked mode. Upload:";
+        ?audit_file;
+        break;
+    }
+
+    candidate_mode_path="::model::FDE::data::mode"
+        +num2str(best_id,"%.0f");
+
+    if (havedata(candidate_mode_path,"neff")==0) {
+        candidate_mode_path="FDE::data::mode"
+            +num2str(best_id,"%.0f");
+    }
+
+    ni=pinch(getdata(candidate_mode_path,"neff"));
+    lambda_actual=c/pinch(getdata(candidate_mode_path,"f"));
+
+    modal_alpha_dB_cm=40*pi*imag(ni)/(lambda_actual*log(10)*100);
+
+    if ((abs(lambda_actual-wavelengths(point))>1e-13)
+        |(modal_alpha_dB_cm<0)) {
+        ?"STOP: wavelength mismatch or negative attenuation. Upload:";
+        ?audit_file;
+        break;
+    }
+
+    material_path="::model::FDE::data::material";
+
+    if (havedata(material_path,"index_x")==0) {
+        material_path="FDE::data::material";
+    }
+
+    if ((havedata(material_path,"index_x")==0)
+        |(havedata(material_path,"index_y")==0)
+        |(havedata(material_path,"index_z")==0)) {
+        ?"STOP: meshed LT tensor is unavailable.";
+        break;
+    }
+
+    mx=pinch(getdata(material_path,"x"));
+    my=pinch(getdata(material_path,"y"));
+
+    ix=find(abs(mx)==min(abs(mx)));
+    iy=find(abs(my-450e-9)==min(abs(my-450e-9)));
+
+    ix=ix(1);
+    iy=iy(1);
+
+    nxm=pinch(getdata(material_path,"index_x"));
+    nym=pinch(getdata(material_path,"index_y"));
+    nzm=pinch(getdata(material_path,"index_z"));
+
+    actual_lt=[nxm(ix,iy),nym(ix,iy),nzm(ix,iy)];
+
+    if ((abs(mx(ix))>=new_half)
+        |(my(iy)<=300e-9)
+        |(my(iy)>=600e-9)
+        |(max(abs(actual_lt-lt_tensor))>1e-8)) {
+        ?"STOP: meshed LT tensor differs from wavelength assignment.";
+        break;
+    }
+
+    if (point==1) {
+        extension_index=matrix(2,3);
+        original_index=matrix(2,3);
+        outside_index=matrix(2,3);
+
+        oj=find(abs(my-450e-9)==min(abs(my-450e-9)));
+        oj=oj(1);
+
+        for (side=1:2) {
+            sign_side=2*side-3;
+
+            extension_sample_x=
+                sign_side*(2.5+stem_width_um-.5)*1e-6;
+
+            ei=find(abs(mx-extension_sample_x)
+                ==min(abs(mx-extension_sample_x)));
+            ei=ei(1);
+
+            bi=find(abs(mx-sign_side*3.5e-6)
+                ==min(abs(mx-sign_side*3.5e-6)));
+            bi=bi(1);
+
+            oxide_sample_x=
+                sign_side*(2.5+stem_width_um+.5)*1e-6;
+
+            oi=find(abs(mx-oxide_sample_x)
+                ==min(abs(mx-oxide_sample_x)));
+            oi=oi(1);
+
+            extension_index(side,1:3)=[
+                nxm(ei,oj),nym(ei,oj),nzm(ei,oj)
+            ];
+
+            original_index(side,1:3)=[
+                nxm(bi,oj),nym(bi,oj),nzm(bi,oj)
+            ];
+
+            outside_index(side,1:3)=[
+                nxm(oi,oj),nym(oi,oj),nzm(oi,oj)
+            ];
+        }
+
+        extension_check=(max(abs(extension_index-original_index))<1e-8)
+            &(min(imag(extension_index))>0)
+            &(max(abs(imag(outside_index)))<1e-8)
+            &(min(real(outside_index))>1.3)
+            &(max(real(outside_index))<1.6);
+
+        matlabsave(run_base+"_MATERIAL_1550.mat",
+            mx,my,nxm,nym,nzm,actual_lt,lt_tensor,
+            extension_index,original_index,outside_index,extension_check,
+            eo_metal_rectangles_m,eo_metal_columns,
+            eo_electrode_configuration);
+
+        if (extension_check==0) {
+            ?"STOP: wider-stem material map check failed.";
+            break;
+        }
+    }
+
+    lt_tensor_table(point,1:3)=real(actual_lt);
+
+    point_table(point,1:9)=[
+        lambda_actual*1e9,candidates(best_id,1:7),modal_alpha_dB_cm
+    ];
+
+    point_valid(point)=1;
+
+    if (point==1) {
+        ef=getresult(candidate_mode_path,"E");
+        hf=getresult(candidate_mode_path,"H");
+
+        tracking_ref=ngsample(ef,qx,qy);
+
+        eo_x_m=pinch(ef.x);
+        eo_y_m=pinch(ef.y);
+        eo_ex=pinch(ef.Ex);
+        eo_ey=pinch(ef.Ey);
+        eo_ez=pinch(ef.Ez);
+        eo_hx=pinch(hf.Hx);
+        eo_hy=pinch(hf.Hy);
+        eo_hz=pinch(hf.Hz);
+
+        eo_neff=ni;
+        eo_lambda_m=lambda_actual;
+        eo_TE_fraction=candidates(best_id,4);
+        eo_native_mode_number=best_id;
+        eo_forward_power_W=candidates(best_id,7);
+        eo_loss_dB_cm=modal_alpha_dB_cm;
+        eo_lt_index_xyz=actual_lt;
+        center_tracking_pass=1;
+
+        # SW2 reference loss is provenance only.
+        # Solve the new width independently.
+
+        eo_boundary_xmin="PML";
+        eo_boundary_xmax="PML";
+        eo_boundary_ymin="PML";
+        eo_boundary_ymax="PML";
+
+        matlabsave(field_file,
+            eo_x_m,eo_y_m,eo_ex,eo_ey,eo_ez,eo_hx,eo_hy,eo_hz,
+            eo_neff,eo_lambda_m,eo_TE_fraction,
+            eo_native_mode_number,eo_forward_power_W,
+            eo_loss_dB_cm,eo_axis_mapping,
+            eo_physical_bounds_m,eo_lt_bounds_m,
+            eo_ridge_width_m,eo_gap_m,eo_upper_gap_m,
+            eo_stem_width_m,eo_cladding_m,
+            eo_Ti_thickness_m,eo_upper_Au_thickness_m,
+            eo_metal_height_above_slab_m,
+            eo_source_project,eo_lt_index_xyz,
+            eo_group_index_available,center_tracking_pass,
+            eo_boundary_xmin,eo_boundary_xmax,
+            eo_boundary_ymin,eo_boundary_ymax,
+            eo_core_mesh_requested_m,
+            eo_metal_edge_mesh_requested_m,
+            eo_Ti_vertical_mesh_requested_m,
+            reference_file,parent_project,eo_electrode_configuration,
+            eo_signal_width_m,eo_ground_width_m,
+            eo_metal_rectangles_m,eo_metal_columns,
+            eo_stem_sweep_direction,eo_under_stem_oxide_m,run_group_index,
+            eo_common_domain_half_m,eo_material_support_half_m,
+            eo_fixed_outer_edge_mesh_centers_m,
+            eo_outer_stem_to_physical_boundary_m);
+
+        ?"1550 nm PML fields saved:";
+        ?field_file;
+
+        if (center_tracking_pass==0) {
+            ?"STOP: center tracking failed. Upload fields and P1 audit.";
+            break;
+        }
+    }
+
+    matlabsave(run_base+".mat",
+        point_table,point_columns,point_valid,eo_stem_width_m,
+        reference_neff,reference_modal_loss,
+        center_tracking_pass,eo_group_index_available,
+        eo_source_project,lt_tensor_table);
+}
+
+if (sum(point_valid)!=point_count) {
+    ?"STOP: wavelength series incomplete. Group index is unavailable.";
+    break;
+}
+
+eo_ng_fine=0;
+eo_ng_wide=0;
+eo_ng_step_difference=0;
+eo_group_index=0;
+eo_group_index_available=0;
+eo_group_delay_ps_cm=0;
+
+eo_loss_scope="Fixed-gap stem-width comparison on common+/-10um physical window and fixed edge-mesh constraints; loss and boundary convergence remain pending";
+
+matlabsave(run_base+".mat",
+    point_table,point_columns,point_valid,eo_stem_width_m,
+    reference_neff,reference_modal_loss,
+    center_tracking_pass,eo_neff,eo_loss_dB_cm,
+    eo_group_index,eo_group_index_available,
+    eo_ng_fine,eo_ng_wide,eo_ng_step_difference,
+    eo_group_delay_ps_cm,eo_source_project,eo_loss_scope,
+    eo_optical_loss_converged,eo_optical_mesh_converged,
+    eo_domain_converged,eo_PML_converged,
+    eo_single_mode_certified,lt_tensor_table,
+    reference_file,parent_project,eo_electrode_configuration,
+    eo_signal_width_m,eo_ground_width_m,
+    eo_metal_rectangles_m,eo_metal_columns,
+    eo_stem_sweep_direction,eo_under_stem_oxide_m,run_group_index,
+    eo_common_domain_half_m,eo_material_support_half_m,
+    eo_fixed_outer_edge_mesh_centers_m,
+    eo_outer_stem_to_physical_boundary_m);
+
+matlabsave(field_file,
+    eo_x_m,eo_y_m,eo_ex,eo_ey,eo_ez,eo_hx,eo_hy,eo_hz,
+    eo_neff,eo_lambda_m,eo_TE_fraction,
+    eo_native_mode_number,eo_forward_power_W,
+    eo_loss_dB_cm,eo_axis_mapping,
+    eo_physical_bounds_m,eo_lt_bounds_m,
+    eo_ridge_width_m,eo_gap_m,eo_upper_gap_m,
+    eo_stem_width_m,eo_cladding_m,
+    eo_Ti_thickness_m,eo_upper_Au_thickness_m,
+    eo_metal_height_above_slab_m,
+    eo_source_project,eo_lt_index_xyz,
+    eo_group_index,eo_group_index_available,
+    eo_ng_fine,eo_ng_wide,eo_ng_step_difference,
+    eo_group_delay_ps_cm,
+    point_table,point_columns,point_valid,center_tracking_pass,
+    eo_optical_loss_converged,eo_optical_mesh_converged,
+    eo_domain_converged,eo_PML_converged,
+    eo_single_mode_certified,eo_loss_scope,lt_tensor_table,
+    eo_boundary_xmin,eo_boundary_xmax,
+    eo_boundary_ymin,eo_boundary_ymax,
+    eo_core_mesh_requested_m,eo_metal_edge_mesh_requested_m,
+    eo_Ti_vertical_mesh_requested_m,
+    reference_file,parent_project,eo_electrode_configuration,
+    eo_signal_width_m,eo_ground_width_m,
+    eo_metal_rectangles_m,eo_metal_columns,
+    eo_stem_sweep_direction,eo_under_stem_oxide_m,run_group_index,
+    eo_common_domain_half_m,eo_material_support_half_m,
+    eo_fixed_outer_edge_mesh_centers_m,
+    eo_outer_stem_to_physical_boundary_m);
+
+?"Completed common-domain stem-width test.";
+?"Stem width(um), neff, modal attenuation(dB/cm):";
+
+?stem_width_um;
+?eo_neff;
+?eo_loss_dB_cm;
+
+?"Only1550nm solved. This geometry has no group-index result.";
+
+?"Upload these two MAT files:";
+?(run_base+".mat");
+?field_file;
+
+?"Mesh and boundary convergence remain unqualified; this is not a full mode count.";
