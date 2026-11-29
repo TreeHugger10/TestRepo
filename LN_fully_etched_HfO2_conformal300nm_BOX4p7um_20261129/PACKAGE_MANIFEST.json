@@ -8,8 +8,8 @@
     "Full wavelength-tracking field NPZ archives",
     "Python caches"
   ],
-  "file_count": 69,
-  "total_bytes": 72989577,
+  "file_count": 73,
+  "total_bytes": 73371063,
   "files": [
     {
       "path": ".gitignore",
@@ -23,8 +23,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3868,
-      "sha256": "0bc99d274aac90e3b2adc7df8f6a0ba0ab514852f64960b8fde167b18e521aa2"
+      "bytes": 4395,
+      "sha256": "a3bd607b3fe7d713c254aec4eb0d129667103602603428d4efa72c1ec7f5a932"
     },
     {
       "path": "geometry.json",
@@ -117,14 +117,29 @@
       "sha256": "cc8fe4d2a05c3e5a2fcc12f122de26832918f007f96bd2b845ee21113222aad5"
     },
     {
+      "path": "plots/adnan_style_optical_comparison.pdf",
+      "bytes": 27932,
+      "sha256": "6c3e54ac705ba23ed71aa5fb123ae9801ee7ac8b65ecd9dfcb447a0c304b5fc7"
+    },
+    {
+      "path": "plots/adnan_style_optical_comparison.png",
+      "bytes": 348698,
+      "sha256": "3b341fe716a91574df7ae0ddfb04706f3df825a78b93c7e73b919e37631cd700"
+    },
+    {
+      "path": "plots/adnan_style_optical_data.csv",
+      "bytes": 311,
+      "sha256": "bd7fda1fb109a299f25e50b2eacf4cea1dac020a5450696c7316eb90720fabfd"
+    },
+    {
       "path": "plots/conformal300nm_report.pdf",
       "bytes": 47639,
       "sha256": "b63227d8240a4ecde0c81f01308366c276ebed0b0b524509b4657523c0543b9a"
     },
     {
       "path": "plots/index.html",
-      "bytes": 1141,
-      "sha256": "0683eae672fd3916b209968b5de4f0484631018c44ca1647009bfa6cddb05bd6"
+      "bytes": 1448,
+      "sha256": "08b02cd32ef34b7ef387c9ba5fda5a209c89fa0adc88d7f2f3e9f03197cd4eca"
     },
     {
       "path": "provenance/original_group_index_calculation.py",
@@ -295,6 +310,11 @@
       "path": "scripts/compute_eo_overlap.py",
       "bytes": 3849,
       "sha256": "648362c1bdf9e5e853cd2690f4156c1caf8f4ba2152d9a8a181babe7f7cbc57c"
+    },
+    {
+      "path": "scripts/make_adnan_style_comparison.py",
+      "bytes": 3711,
+      "sha256": "09238aa6f1de0f6fac7cd8646fa27b1c0a8be41f60aff664231c2a3cf3b91215"
     },
     {
       "path": "scripts/make_slides.py",

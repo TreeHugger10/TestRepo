@@ -41,3 +41,9 @@ python3 scripts/test_remote_workflow.py
 ```
 
 The original MODE driver is stored under `provenance/` for method review and still requires its local archived source projects. The scripts under `scripts/` are the portable HFSS continuation entry points. `PACKAGE_MANIFEST.json` records every delivered file except itself.
+
+## Adnan-style optical comparison
+
+[Comparison figure](plots/adnan_style_optical_comparison.pdf) shows effective index, group index, intensity-defined mode area, TE polarization and LN optical power for the two completed 1.2/1.6 µm ridge cases. PNG and CSV versions are also under `plots/`. These are two simulated widths, not a fitted 1–4 µm width sweep. Metal-absorption curves are omitted pending loss convergence checks.
+
+Regenerate it with `python3 scripts/make_adnan_style_comparison.py`; no MODE solve is required.
