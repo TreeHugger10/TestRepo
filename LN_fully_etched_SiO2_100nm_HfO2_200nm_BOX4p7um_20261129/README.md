@@ -41,3 +41,11 @@ The archived simulation/analysis scripts under `provenance/` retain local source
 ## Regenerating figures
 
 From this folder, run `python3 scripts/plot_results.py`, then `python3 scripts/plot_analysis.py`, then `python3 scripts/plot_gold_mesh.py`. Run `python3 scripts/make_slides.py` for the presentation figures. These use the delivered optical data, not MODE or HFSS.
+
+## Direct confinement verification
+
+`plots/confinement_evidence.pdf` shows the four mode fields on one shared intensity scale after equal 1 W normalization, plus the independently reintegrated LN power fractions and effective mode areas. At 1550 nm, replacing 300 nm HfO₂ with 100 nm SiO₂ + 200 nm HfO₂ increases the simulated LN power fraction from 74.38% to 83.16% for the 1.2 µm ridge and from 76.08% to 84.47% for the 1.6 µm ridge. The increases are 8.78 and 8.39 percentage points. Effective mode area decreases by 19.6% and 18.9%.
+
+`results/confinement_verification.json` records direct complex E/H Poynting-power integration, source-file SHA256 hashes, identical LN geometry and x/y grids, and a second nodal-mask integration check. `plots/confinement_evidence.csv` contains the numerical evidence. These are simulated optical confinement results; they do not establish physical RF overlap or VπL.
+
+Reproduce with `python3 scripts/show_confinement_evidence.py` from this package. Keep the sibling `LN_fully_etched_HfO2_conformal300nm_BOX4p7um_20261129` baseline folder from this branch alongside it. The script reads both saved optical-field sets without rerunning MODE.

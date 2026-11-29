@@ -1,0 +1,75 @@
+{
+  "method": "Direct reintegration of saved complex E/H using signed forward Poynting power; geometry-weighted and nodal-mask checks",
+  "cases": [
+    {
+      "width_um": 1.2,
+      "case": "300 nm HfO2 only",
+      "LN_power_percent": 74.3816382833176,
+      "LN_power_nodal_percent": 74.29302760239322,
+      "total_forward_power_W": 0.9999999999999999,
+      "LN_forward_power_W": 0.7438163828331759,
+      "effective_area_E2_um2": 1.0859844627534982,
+      "LN_integrated_area_m2": 8.164617092752048e-13,
+      "source_file": "/home/prathersim/Documents/Afam/ThickBOX/LN_fully_etched_HfO2_conformal300nm_BOX4p7um_20261129/HFSS_handoff/optical_fields/w1p2_PRIMARY_conformal300nm_BOX4p7um_1550nm.mat",
+      "source_sha256": "cf459068473254503e1dc5837f859939ee525fe6795199d1c3e6de9a14d91f1d"
+    },
+    {
+      "width_um": 1.2,
+      "case": "100 nm SiO2 + 200 nm HfO2",
+      "LN_power_percent": 83.1583713730056,
+      "LN_power_nodal_percent": 83.13772937537006,
+      "total_forward_power_W": 1.0000000000000004,
+      "LN_forward_power_W": 0.8315837137300562,
+      "effective_area_E2_um2": 0.8730863944112205,
+      "LN_integrated_area_m2": 8.164617092752052e-13,
+      "source_file": "/home/prathersim/Documents/Afam/ThickBOX/LN_fully_etched_SiO2_100nm_HfO2_200nm_BOX4p7um_20261129/optical_fields/w1p2_PRIMARY_Si100_Hf200_BOX4p7_1550nm.mat",
+      "source_sha256": "1627a3283e8db6e2b85f6874671e6925931a3c353e637a2b1bdfdac3314d0901"
+    },
+    {
+      "width_um": 1.6,
+      "case": "300 nm HfO2 only",
+      "LN_power_percent": 76.08180317156548,
+      "LN_power_nodal_percent": 75.98642298246749,
+      "total_forward_power_W": 0.9999999999999998,
+      "LN_forward_power_W": 0.7608180317156547,
+      "effective_area_E2_um2": 1.2690031017771246,
+      "LN_integrated_area_m2": 1.0564617092752024e-12,
+      "source_file": "/home/prathersim/Documents/Afam/ThickBOX/LN_fully_etched_HfO2_conformal300nm_BOX4p7um_20261129/HFSS_handoff/optical_fields/w1p6_PRIMARY_conformal300nm_BOX4p7um_1550nm.mat",
+      "source_sha256": "30ffa769f503a5062ebc8b46305ac3d86289215b267feece5460b232cb2d1c05"
+    },
+    {
+      "width_um": 1.6,
+      "case": "100 nm SiO2 + 200 nm HfO2",
+      "LN_power_percent": 84.47423899130378,
+      "LN_power_nodal_percent": 84.45171744308678,
+      "total_forward_power_W": 0.9999999999999997,
+      "LN_forward_power_W": 0.8447423899130375,
+      "effective_area_E2_um2": 1.0287515577532362,
+      "LN_integrated_area_m2": 1.0564617092752028e-12,
+      "source_file": "/home/prathersim/Documents/Afam/ThickBOX/LN_fully_etched_SiO2_100nm_HfO2_200nm_BOX4p7um_20261129/optical_fields/w1p6_PRIMARY_Si100_Hf200_BOX4p7_1550nm.mat",
+      "source_sha256": "159f1beb743536a3bea66723b1c5408dec4d8e808d7fc216863d46d4383ab968"
+    }
+  ],
+  "comparisons": [
+    {
+      "width_um": 1.2,
+      "LN_geometry_equal": true,
+      "x_grid_identical": true,
+      "y_grid_identical": true,
+      "increase_cellweighted_percentage_points": 8.776733089687994,
+      "increase_nodal_percentage_points": 8.844701772976833,
+      "mode_area_reduction_percent": 19.604154170169043
+    },
+    {
+      "width_um": 1.6,
+      "LN_geometry_equal": true,
+      "x_grid_identical": true,
+      "y_grid_identical": true,
+      "increase_cellweighted_percentage_points": 8.392435819738296,
+      "increase_nodal_percentage_points": 8.46529446061929,
+      "mode_area_reduction_percent": 18.932305499288194
+    }
+  ],
+  "experimental_validation": false,
+  "RF_overlap_computed": false
+}

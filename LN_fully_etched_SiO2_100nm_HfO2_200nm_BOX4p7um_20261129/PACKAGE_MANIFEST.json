@@ -8,8 +8,8 @@
     "Tracking field archives",
     "Python caches"
   ],
-  "file_count": 97,
-  "total_bytes": 77588776,
+  "file_count": 103,
+  "total_bytes": 78149454,
   "files": [
     {
       "path": ".gitignore",
@@ -28,8 +28,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4586,
-      "sha256": "e21b2cdd3cadad12f11fa09a64c01fa88d8e5645c3a0f2bf6e3e1c521e5603ac"
+      "bytes": 5774,
+      "sha256": "002207f89d7082cca0491b2dc7fe272f7d6a6289cfe2085220c732f37e869a7c"
     },
     {
       "path": "RF_CALCULATIONS_NEEDED.md",
@@ -182,9 +182,29 @@
       "sha256": "47cf83a9875870278454a662adc429d2d15e33728b90ccbea23e8a4d22e78dba"
     },
     {
+      "path": "plots/confinement_evidence.csv",
+      "bytes": 1644,
+      "sha256": "888a88e0a0c652ab3c89e5d3543adcd54f1f81714033bf8f093711046b45ec37"
+    },
+    {
+      "path": "plots/confinement_evidence.pdf",
+      "bytes": 81873,
+      "sha256": "73d1aad297fe2068f92a2bd7297bb03972fcf553eb5417596b3686329f3d517f"
+    },
+    {
+      "path": "plots/confinement_field_comparison.png",
+      "bytes": 293881,
+      "sha256": "eec91930b6c8b471f4ea7476d5eb56b34edc848ef1d56a28e504a90e12dd126c"
+    },
+    {
+      "path": "plots/confinement_power_evidence.png",
+      "bytes": 171238,
+      "sha256": "d46e11a2239998309fdbeb5ecc999b74648870ad8131a2c8f4acc9920c66608f"
+    },
+    {
       "path": "plots/index.html",
-      "bytes": 1660,
-      "sha256": "244d33e27af66dcc9d0683745412ca232762328c4874ace49b59fee853926fcf"
+      "bytes": 1947,
+      "sha256": "653ab3eb4d2d47bb60f65626bb1d26bc621eda7dbb5f35f8f0cc9ab3b6d5639c"
     },
     {
       "path": "provenance/analyze_optical.py",
@@ -230,6 +250,11 @@
       "path": "results/completion.json",
       "bytes": 323,
       "sha256": "b1662ed9e3eb3f19b3167a597385c7d36e8d1ec96d1eef0f37115248ff713446"
+    },
+    {
+      "path": "results/confinement_verification.json",
+      "bytes": 3486,
+      "sha256": "cf23a620373911249492cbdd25b85cadcc544aa526c1e3c351243634bf9181a6"
     },
     {
       "path": "results/geometry_validation.json",
@@ -445,6 +470,11 @@
       "path": "scripts/plot_results.py",
       "bytes": 7550,
       "sha256": "fee9255d17a0ef0d58b97f577b327d8e22d0bf1ccb3f8313f5b9745016b2483e"
+    },
+    {
+      "path": "scripts/show_confinement_evidence.py",
+      "bytes": 7081,
+      "sha256": "a7d966bd2042ce1bdd259245d9a17852b171899afba387cad926806de87f42d3"
     },
     {
       "path": "scripts/test_eo_math.py",
