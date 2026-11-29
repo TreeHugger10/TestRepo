@@ -1,0 +1,19 @@
+{
+  "wavelength_m": 1.55e-06,
+  "optical_LN_index_MODE_xyz": [
+    2.138839,
+    2.212639,
+    2.212639
+  ],
+  "optical_LN_epsr_MODE_xyz": [
+    4.574632267920999,
+    4.895771344320999,
+    4.895771344320999
+  ],
+  "HfO2_optical_n_fixed": 2.056,
+  "SiO2_optical_n_fixed": 1.444,
+  "Si_optical_n_fixed": 3.476,
+  "Au_optical_database": "Au (Gold) - Johnson and Christy",
+  "RF_permittivity_and_loss_tensors": "NOT PROVIDED: choose documented values at RF frequency; do not substitute optical n squared",
+  "Pockels_tensor_m_per_V": "NOT PROVIDED: source coefficients, frequency regime, domain and tensor convention explicitly"
+}

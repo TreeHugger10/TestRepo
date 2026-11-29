@@ -1,0 +1,40 @@
+[
+  {
+    "tag": "w1p2",
+    "width_um": 1.2,
+    "BOX_um": 4,
+    "wavelength_nm": 1550,
+    "neff_real": 2.0324089806658785,
+    "group_index": 2.135435995285462,
+    "group_index_2nm_step": 2.1354360709427866,
+    "wavelength_step_difference": 7.56573248494874e-08,
+    "wavelength_step_check_passed": true,
+    "group_index_BOX10um": 2.135435995285805,
+    "change_from_BOX10um": -3.432809592140984e-13,
+    "native_mode": 6,
+    "TE_fraction": 0.99974849741157,
+    "old_to_new_field_correlation": 1.0000000000000018,
+    "min_wavelength_tracking_correlation": 0.9999982964483977,
+    "group_velocity_m_s": 140389343.7508176,
+    "group_delay_ps_cm": 71.23047756209604
+  },
+  {
+    "tag": "w1p6",
+    "width_um": 1.5999999999999999,
+    "BOX_um": 4,
+    "wavelength_nm": 1550,
+    "neff_real": 2.036500740032499,
+    "group_index": 2.1432671825147303,
+    "group_index_2nm_step": 2.143267215141104,
+    "wavelength_step_difference": 3.262637360279541e-08,
+    "wavelength_step_check_passed": true,
+    "group_index_BOX10um": 2.1432671825140424,
+    "change_from_BOX10um": 6.87894186057747e-13,
+    "native_mode": 4,
+    "TE_fraction": 0.9997128451876889,
+    "old_to_new_field_correlation": 1.0000000000000004,
+    "min_wavelength_tracking_correlation": 0.9999979488994116,
+    "group_velocity_m_s": 139876381.46367204,
+    "group_delay_ps_cm": 71.49169785034185
+  }
+]

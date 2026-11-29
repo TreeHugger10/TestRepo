@@ -1,0 +1,37 @@
+[
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/projects/w1p2_metal_fine.lms",
+    "copy": "source_copies/w1p2_metal_fine.lms",
+    "sha256": "87acd9bda4c2a70d1fea64750c519f805de172ccd69792ec8d958facc67f2c51"
+  },
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/projects/w1p6_metal_fine.lms",
+    "copy": "source_copies/w1p6_metal_fine.lms",
+    "sha256": "fad376a7c84bc0fbdfaa60aa0ebcf607f67422784b30eebd08836e7b58c4966c"
+  },
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/optical_fields/w1p2_mode04_PRIMARY_optical.mat",
+    "copy": "source_copies/w1p2_mode04_PRIMARY_optical.mat",
+    "sha256": "04ccda8d1e85054c27671b887b6d67e8f13cced0ee04f451529dc399a57e3137"
+  },
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/optical_fields/w1p6_mode04_PRIMARY_optical.mat",
+    "copy": "source_copies/w1p6_mode04_PRIMARY_optical.mat",
+    "sha256": "1b185a627b2c661ce10ce9d4db081bf9725d3156b081a6ce600dd2cae822a662"
+  },
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/working_scripts/compute_group_index.py",
+    "copy": "source_copies/compute_group_index.py",
+    "sha256": "e7c878736c9eb9a8b8352dcdfd8fa3a141f2d481a6e3499abde49a0890ffae47"
+  },
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/working_scripts/TFLN_yProp.mdf",
+    "copy": "source_copies/TFLN_yProp.mdf",
+    "sha256": "d7b306d59606c702a36b71c7f8f8e079354dff6458130ea8630b4091cd566bfe"
+  },
+  {
+    "original": "/home/prathersim/Documents/Afam/ThickBOX/VpiL_Optical_Handoff/group_index_summary.csv",
+    "copy": "source_copies/group_index_summary.csv",
+    "sha256": "08a95336a76e0118cc444fea674c55312a873f6101175d67745e390188e0f085"
+  }
+]

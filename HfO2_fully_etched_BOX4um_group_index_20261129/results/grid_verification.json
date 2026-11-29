@@ -1,0 +1,22 @@
+[
+  {
+    "tag": "w1p2",
+    "wavelength_nm": 1550,
+    "x_grid_identical": true,
+    "y_grid_identical": true,
+    "field_shape": [
+      690,
+      539
+    ]
+  },
+  {
+    "tag": "w1p6",
+    "wavelength_nm": 1550,
+    "x_grid_identical": true,
+    "y_grid_identical": true,
+    "field_shape": [
+      731,
+      539
+    ]
+  }
+]

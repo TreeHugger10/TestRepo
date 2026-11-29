@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "widths": 2,
+  "wavelength_solves": 10,
+  "all_wavelength_step_checks_passed": true,
+  "original_files_unchanged": true,
+  "copies_match_original_hashes": true,
+  "only_geometry_changes": "SiO2 BOX 10 to 4 um; translate unchanged 5 um Si handle upward 6 um",
+  "solver_and_mesh_settings_unchanged": true,
+  "open_boundary_loss_certification": false
+}

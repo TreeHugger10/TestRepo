@@ -1,0 +1,297 @@
+{
+  "units": "metres",
+  "coordinate_system": "MODE absolute x,y,z; y vertical, z propagation",
+  "ridge_center_MODE_m": [
+    2e-05,
+    0.0,
+    0.0
+  ],
+  "R_mode_from_crystal": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "cases": {
+    "w1p2": {
+      "SiHandle": {
+        "x min": -3.9999999999999996e-05,
+        "x max": 7.999999999999999e-05,
+        "y min": -9e-06,
+        "y max": -3.999999999999999e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "<Object defined dielectric>",
+        "index": "3.476",
+        "mesh order": 4.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "SiO2Box": {
+        "x min": -3.9999999999999996e-05,
+        "x max": 7.999999999999999e-05,
+        "y min": -4e-06,
+        "y max": 0.0,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "<Object defined dielectric>",
+        "index": "1.444",
+        "mesh order": 4.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "HfO2Fill": {
+        "x min": 1.75e-05,
+        "x max": 2.2499999999999998e-05,
+        "y min": 0.0,
+        "y max": 1.8e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "<Object defined dielectric>",
+        "index": "2.056",
+        "mesh order": 3.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "LNRib": {
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "TFLN_Xcut_yprop_sim_wavelength_dependence",
+        "index": "1.4",
+        "vertices": [
+          [
+            1.9239230484541327e-05,
+            0.0
+          ],
+          [
+            2.0760769515458676e-05,
+            0.0
+          ],
+          [
+            2.0600000000000003e-05,
+            6e-07
+          ],
+          [
+            1.94e-05,
+            6e-07
+          ]
+        ],
+        "mesh order": 1.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "Signal": {
+        "x min": -1.7499999999999995e-05,
+        "x max": 1.7500000000000002e-05,
+        "y min": 0.0,
+        "y max": 2e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "Au (Gold) - Johnson and Christy",
+        "index": "1.4",
+        "mesh order": 2.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "Ground": {
+        "x min": 2.2500000000000005e-05,
+        "x max": 9.25e-05,
+        "y min": 0.0,
+        "y max": 2e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "Au (Gold) - Johnson and Christy",
+        "index": "1.4",
+        "mesh order": 2.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "RibMesh": {
+        "x min": 1.873923048454133e-05,
+        "x max": 2.1260769515458675e-05,
+        "y min": -3.5e-07,
+        "y max": 8.499999999999999e-07,
+        "z": 0.0,
+        "z span": 1e-06,
+        "enabled": 1.0,
+        "dx": 7.5e-09,
+        "dy": 7.5e-09,
+        "dz": 1.2500000000000001e-08,
+        "override x mesh": 1.0,
+        "override y mesh": 1.0
+      },
+      "FDE": {
+        "x min": 1.3000000000000001e-05,
+        "x max": 2.7000000000000002e-05,
+        "y min": -5.000000000000001e-06,
+        "y max": 5.5e-06,
+        "z": 0.0,
+        "z span": 1.6999999999999998e-06,
+        "index": "1.0",
+        "enabled": 1.0,
+        "dx": 2e-08,
+        "dy": 2e-08,
+        "dz": 1e-07,
+        "mesh cells x": 420.0,
+        "mesh cells y": 420.0,
+        "x min bc": "Metal",
+        "x max bc": "Metal",
+        "y min bc": "Metal",
+        "y max bc": "Metal",
+        "solver type": "2D Z normal",
+        "solver algorithm": "E and H",
+        "use single precision": 0.0,
+        "mesh refinement": "conformal variant 1",
+        "min mesh step": 1e-12,
+        "grading factor": 1.4142135623730951,
+        "conformal meshing refinement": 12.0
+      }
+    },
+    "w1p6": {
+      "SiHandle": {
+        "x min": -3.9999999999999996e-05,
+        "x max": 7.999999999999999e-05,
+        "y min": -9e-06,
+        "y max": -3.999999999999999e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "<Object defined dielectric>",
+        "index": "3.476",
+        "mesh order": 4.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "SiO2Box": {
+        "x min": -3.9999999999999996e-05,
+        "x max": 7.999999999999999e-05,
+        "y min": -4e-06,
+        "y max": 0.0,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "<Object defined dielectric>",
+        "index": "1.444",
+        "mesh order": 4.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "HfO2Fill": {
+        "x min": 1.75e-05,
+        "x max": 2.2499999999999998e-05,
+        "y min": 0.0,
+        "y max": 1.8e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "<Object defined dielectric>",
+        "index": "2.056",
+        "mesh order": 3.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "LNRib": {
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "TFLN_Xcut_yprop_sim_wavelength_dependence",
+        "index": "1.4",
+        "vertices": [
+          [
+            1.903923048454133e-05,
+            0.0
+          ],
+          [
+            2.0960769515458674e-05,
+            0.0
+          ],
+          [
+            2.08e-05,
+            6e-07
+          ],
+          [
+            1.9200000000000003e-05,
+            6e-07
+          ]
+        ],
+        "mesh order": 1.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "Signal": {
+        "x min": -1.7499999999999995e-05,
+        "x max": 1.7500000000000002e-05,
+        "y min": 0.0,
+        "y max": 2e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "Au (Gold) - Johnson and Christy",
+        "index": "1.4",
+        "mesh order": 2.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "Ground": {
+        "x min": 2.2500000000000005e-05,
+        "x max": 9.25e-05,
+        "y min": 0.0,
+        "y max": 2e-06,
+        "z": 0.0,
+        "z span": 1e-06,
+        "material": "Au (Gold) - Johnson and Christy",
+        "index": "1.4",
+        "mesh order": 2.0,
+        "override mesh order from material database": 1.0,
+        "enabled": 1.0
+      },
+      "RibMesh": {
+        "x min": 1.8539230484541327e-05,
+        "x max": 2.1460769515458676e-05,
+        "y min": -3.5e-07,
+        "y max": 8.499999999999999e-07,
+        "z": 0.0,
+        "z span": 1e-06,
+        "enabled": 1.0,
+        "dx": 7.5e-09,
+        "dy": 7.5e-09,
+        "dz": 1.2500000000000001e-08,
+        "override x mesh": 1.0,
+        "override y mesh": 1.0
+      },
+      "FDE": {
+        "x min": 1.3000000000000001e-05,
+        "x max": 2.7000000000000002e-05,
+        "y min": -5.000000000000001e-06,
+        "y max": 5.5e-06,
+        "z": 0.0,
+        "z span": 1.6999999999999998e-06,
+        "index": "1.0",
+        "enabled": 1.0,
+        "dx": 2e-08,
+        "dy": 2e-08,
+        "dz": 1e-07,
+        "mesh cells x": 420.0,
+        "mesh cells y": 420.0,
+        "x min bc": "Metal",
+        "x max bc": "Metal",
+        "y min bc": "Metal",
+        "y max bc": "Metal",
+        "solver type": "2D Z normal",
+        "solver algorithm": "E and H",
+        "use single precision": 0.0,
+        "mesh refinement": "conformal variant 1",
+        "min mesh step": 1e-12,
+        "grading factor": 1.4142135623730951,
+        "conformal meshing refinement": 12.0
+      }
+    }
+  },
+  "RF_scope": "Exact local optical geometry; outer transverse layer extents and 5 um simulated Si handle are construction extents, not verified RF substrate dimensions. Full CPW/other arm/ports/physical handle thickness require RF design choices."
+}

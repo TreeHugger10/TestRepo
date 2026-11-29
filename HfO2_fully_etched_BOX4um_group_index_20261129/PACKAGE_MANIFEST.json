@@ -1,0 +1,305 @@
+{
+  "package": "4 um BOX optical inputs and slide-ready HFSS handoff",
+  "original_study": "HfO2_fully_etched_BOX4um_group_index_20261129",
+  "original_simulation_files_preserved": true,
+  "intentionally_excluded": [
+    "Large MODE projects",
+    "Original source copies",
+    "Full wavelength-tracking field NPZ archives",
+    "Python caches"
+  ],
+  "file_count": 58,
+  "total_bytes": 67491941,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 84,
+      "sha256": "321df6cd57e7ce0d7b05576a0689acbf37c1ab1c13d746bad38e74b80d49680e"
+    },
+    {
+      "path": "HFSS_HANDOFF.md",
+      "bytes": 11183,
+      "sha256": "89e7e49257b6180f8e3be437dd4e5fc1af7a9c3f5dd91dedc97c402346550935"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3922,
+      "sha256": "de3653a85892d20df86afeedd6e93f74dcd35735cc76e8b1b0c913d05c4c8241"
+    },
+    {
+      "path": "geometry.json",
+      "bytes": 8053,
+      "sha256": "7b32ec71d9a4f79800931b718e72ab55e0c6d0f8ad4c17296261ebc00ea9097a"
+    },
+    {
+      "path": "hfss_inputs/rf_metadata_TEMPLATE.json",
+      "bytes": 693,
+      "sha256": "b4f65b811edfb9bbb14d17120aeaedbc873a9c7d86f6206312598a2f59774bcf"
+    },
+    {
+      "path": "materials/LN_sampled_optical_permittivity.csv",
+      "bytes": 144810,
+      "sha256": "4bce493dbcb6f416cc2470dce196b239503f4f6eda6eb155e88e59c275e92941"
+    },
+    {
+      "path": "materials/material_scope.json",
+      "bytes": 629,
+      "sha256": "d083206d8fad87e51a962da601bdea43b1e2c4fc2105311bfc03f9f41159c742"
+    },
+    {
+      "path": "optical_fields/w1p2_PRIMARY_BOX4um_1550nm.mat",
+      "bytes": 31701041,
+      "sha256": "79375ee8c1211de4efefd40d11a9159295a6d5a76ea39302eeae0e98c4793463"
+    },
+    {
+      "path": "optical_fields/w1p6_PRIMARY_BOX4um_1550nm.mat",
+      "bytes": 33579856,
+      "sha256": "a69261cdedb30dd46275e3835c6fc9269b5d471398a6cc6606b5c5a064571150"
+    },
+    {
+      "path": "plots/01_cross_sections.pdf",
+      "bytes": 16598,
+      "sha256": "196d48bba727959a85dcfe4173cc4b772914eea8d033b3f70a236b35226ca74a"
+    },
+    {
+      "path": "plots/01_cross_sections.png",
+      "bytes": 73775,
+      "sha256": "e69c66f435820b05df52357860bcb8d49b5f4f37fc50f10080d04f98a5717e2e"
+    },
+    {
+      "path": "plots/02_effective_index_sweeps.pdf",
+      "bytes": 15053,
+      "sha256": "0f7fc62b5fa2d67d7f27c9c497dc124df57fbe3d9b3d02459c7b7079fdc55024"
+    },
+    {
+      "path": "plots/02_effective_index_sweeps.png",
+      "bytes": 128857,
+      "sha256": "092faab14846f8c4b068f34c9674e0eb2fa1e7cbe03ec673d3b24939fddd3c58"
+    },
+    {
+      "path": "plots/03_group_index.pdf",
+      "bytes": 17590,
+      "sha256": "937905e71663f81d942faa866712a8ceae9821782b85dcb7f6689802249698e9"
+    },
+    {
+      "path": "plots/03_group_index.png",
+      "bytes": 131372,
+      "sha256": "cfc7c93481b76057f6aa2b543366362eddd1d2a2667eee65a4b96068d6576d8e"
+    },
+    {
+      "path": "plots/04_mode_fields.pdf",
+      "bytes": 25097,
+      "sha256": "906a1d4f60122e45ae65b29898afb847c52ed15ce5d47d2122cc52f72eaf3b8c"
+    },
+    {
+      "path": "plots/04_mode_fields.png",
+      "bytes": 95465,
+      "sha256": "ad05d4c186a0b14883f8e676fd77cdc0795550c4dac3f1c717ca262a4393b35d"
+    },
+    {
+      "path": "plots/05_results_table.pdf",
+      "bytes": 19752,
+      "sha256": "13e7b1d46700c23ccbfa11d186d02fdbff2ed3d879d59ae8eabb50e9fd7683a1"
+    },
+    {
+      "path": "plots/05_results_table.png",
+      "bytes": 90464,
+      "sha256": "9117eedc88634bd30abecd7ed298cf7a7739213bfd153ce222f25b0e4393b39c"
+    },
+    {
+      "path": "plots/BOX4um_group_index_report.pdf",
+      "bytes": 43060,
+      "sha256": "e1a7ccd8f965df7aae122d8567ab945aabd077d9a616118c66deaba647ebf9b9"
+    },
+    {
+      "path": "plots/index.html",
+      "bytes": 1406,
+      "sha256": "639c62f951f015ca8041d7a42d00c07b8c8d46a39308dc75728b561b2b76844e"
+    },
+    {
+      "path": "provenance/original_group_index_calculation.py",
+      "bytes": 12796,
+      "sha256": "7ab0d323ab34a2fb992f0b898217c34c7abbe855f59b5ca57fe861ecfa59718b"
+    },
+    {
+      "path": "provenance/original_source_manifest.json",
+      "bytes": 1814,
+      "sha256": "dba2f01fa8da5582db835e7fe9cb3218adcd08e0dbb7da5f8ee9624c45620199"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 40,
+      "sha256": "48061e7fa7686b876b0221aaf663c6576c4aacc7227c1bb192d6250c5d037494"
+    },
+    {
+      "path": "results/completion.json",
+      "bytes": 374,
+      "sha256": "d8824df1a89db332c591d6d0273d668b9c540a822f06cc10b2b25d38b2bf4689"
+    },
+    {
+      "path": "results/grid_verification.json",
+      "bytes": 328,
+      "sha256": "fdefca6559eccdc02513a9357b1438aef55f00ac3a622a9c2b1d3719ea87dfd4"
+    },
+    {
+      "path": "results/group_index_results.csv",
+      "bytes": 783,
+      "sha256": "17ae7db49d0cfdf04e5d0f7bc24292d62054caddc7e1d880a3316c0a69c21d51"
+    },
+    {
+      "path": "results/group_index_results.json",
+      "bytes": 1373,
+      "sha256": "9d5890e319dec3fe01662b56d3a4dc7519330b55d8c78861c56f170bc84fcf0d"
+    },
+    {
+      "path": "results/handoff_validation.json",
+      "bytes": 960,
+      "sha256": "4b8ecc663cbadcc49b6cd26341d7375ef0ebd43ccfbda4ebcef8341c758bd8c7"
+    },
+    {
+      "path": "results/optical_export_checks.json",
+      "bytes": 1755,
+      "sha256": "d60c8b03820f33fe906566162b8619165525fba723ad08d52ff4c2c00c4ffe4d"
+    },
+    {
+      "path": "results/optical_summary.csv",
+      "bytes": 1123,
+      "sha256": "93bbf349cb87f93a9f177812908d01bdfecc8f0a3ded958438c1c729ced4a44a"
+    },
+    {
+      "path": "results/w1p2_geometry_audit.json",
+      "bytes": 7457,
+      "sha256": "ed687268706e01229a05983832d2910d2c9ede546a9d9e0fc0533b37da4e764b"
+    },
+    {
+      "path": "results/w1p2_lambda1548_nm.json",
+      "bytes": 3018,
+      "sha256": "6d7e40d7e1079e5cba2f308e55c0ed82b2d192fb2d11be44014dc25e98c17abf"
+    },
+    {
+      "path": "results/w1p2_lambda1549_nm.json",
+      "bytes": 3006,
+      "sha256": "591550d29fa26e7d2b60e4c9b7b4f1168d87223c8cfdb709fe7d71bdd6653002"
+    },
+    {
+      "path": "results/w1p2_lambda1550_nm.json",
+      "bytes": 3120,
+      "sha256": "d182b20be93c1c9351340c2dee808d6c73c3ce0bd8b7915f4a64a35b9bc0ba9e"
+    },
+    {
+      "path": "results/w1p2_lambda1551_nm.json",
+      "bytes": 3031,
+      "sha256": "e39deb6438835f7e8e7aec45e8ab1c1fbfa93b2cda2528f1b0acc68a80cf78d3"
+    },
+    {
+      "path": "results/w1p2_lambda1552_nm.json",
+      "bytes": 2786,
+      "sha256": "9da3b69a586754a434b9168021d50a171d4f13e3a777d635fb94b65f82fd70b2"
+    },
+    {
+      "path": "results/w1p6_geometry_audit.json",
+      "bytes": 7457,
+      "sha256": "a4ad6122161501550f4db40eeb43b360fdd8f62d999f04fabe6c60dc833c9202"
+    },
+    {
+      "path": "results/w1p6_lambda1548_nm.json",
+      "bytes": 3017,
+      "sha256": "515359296aceca87ad84d04cfff76f6b443087c6e6c82b7a19e493a8b0a73b3f"
+    },
+    {
+      "path": "results/w1p6_lambda1549_nm.json",
+      "bytes": 3021,
+      "sha256": "3eb1a1667c1203fca2c17354ab460821d6133a0d8160edb0a259c2dfd4fb7858"
+    },
+    {
+      "path": "results/w1p6_lambda1550_nm.json",
+      "bytes": 2881,
+      "sha256": "1eeeae07c615351748d92ded48660162258cc22c57a7cf5526502b0a9872abc7"
+    },
+    {
+      "path": "results/w1p6_lambda1551_nm.json",
+      "bytes": 3030,
+      "sha256": "b0d754563f5f8fe07861f86acbb63bf5b5d5b6e499ead074a7a5d4d017cc1985"
+    },
+    {
+      "path": "results/w1p6_lambda1552_nm.json",
+      "bytes": 3026,
+      "sha256": "4109189a7b2fe1904b8deb19332d8262f739d8615b3a186b9b89c1eccb0cc5cd"
+    },
+    {
+      "path": "results/wavelength_sweep.csv",
+      "bytes": 1138,
+      "sha256": "91bea4fe09be96f772884df1175613cd6e63e8c113e4f0970e6b3da5e58b1c73"
+    },
+    {
+      "path": "scripts/check_optical_handoff.py",
+      "bytes": 1665,
+      "sha256": "dd425d93dadd7b65c94e588c27ee538eba86586677de14d30713504a86d34be3"
+    },
+    {
+      "path": "scripts/compute_eo_overlap.py",
+      "bytes": 3849,
+      "sha256": "648362c1bdf9e5e853cd2690f4156c1caf8f4ba2152d9a8a181babe7f7cbc57c"
+    },
+    {
+      "path": "scripts/make_slides.py",
+      "bytes": 4775,
+      "sha256": "42a154a23658fb72b0f0dfd1679f4460dccfa3bf202231b9ad8ce034fed04d87"
+    },
+    {
+      "path": "scripts/optical_math.py",
+      "bytes": 4506,
+      "sha256": "e0258f74a64dc45f473f0f9226cccba3faa0624c74f70e294eb8beb4899e484f"
+    },
+    {
+      "path": "scripts/test_eo_math.py",
+      "bytes": 1331,
+      "sha256": "6f55809066640c875ed17fb7398faa19c7a5c624d66da6c1d463b59d68409a86"
+    },
+    {
+      "path": "scripts/test_remote_workflow.py",
+      "bytes": 2489,
+      "sha256": "7bb60a105f6d53eafde9f6d43aa4a32baf81f434618ddf8ffbeb158029788a11"
+    },
+    {
+      "path": "slides/SLIDE_NOTES.md",
+      "bytes": 2052,
+      "sha256": "937d2d94ce9d21b4db93a8b6354bb5307923dbfc5c164d3f147d229b748ae0e8"
+    },
+    {
+      "path": "slides/optical_results_for_slides.pdf",
+      "bytes": 179146,
+      "sha256": "971cf8c3deed634acb529f56950ce28bbfa1bc1afc460ea9840f2753a6921f54"
+    },
+    {
+      "path": "slides/slide_01_device.pdf",
+      "bytes": 28564,
+      "sha256": "a9bc974184875e45d9ebf33647ad1cd95acfea38912462e9369e56c16ceb888d"
+    },
+    {
+      "path": "slides/slide_01_device.png",
+      "bytes": 219548,
+      "sha256": "becc4ad1f542abca156852fab0102d812c66d8fbfcbcf37cb01228be27e1e2f0"
+    },
+    {
+      "path": "slides/slide_02_modes.pdf",
+      "bytes": 158300,
+      "sha256": "ba97d55a4127a9590696ff41d51518eda55b91e779d20a892376990236e0e52e"
+    },
+    {
+      "path": "slides/slide_02_modes.png",
+      "bytes": 411164,
+      "sha256": "ad3af64552b82eddc7130fc4691e1b63eb78a7158b9d0f81e1c35232e976c894"
+    },
+    {
+      "path": "slides/slide_03_results.pdf",
+      "bytes": 32731,
+      "sha256": "b115559265a08164ad67281ce5310923ad33dde0087ab29ab79dd620b920e04e"
+    },
+    {
+      "path": "slides/slide_03_results.png",
+      "bytes": 265727,
+      "sha256": "81834706b52e952a578d6e4035271c73fa5e5b2fd75d8f94524cdf46409fd96f"
+    }
+  ]
+}

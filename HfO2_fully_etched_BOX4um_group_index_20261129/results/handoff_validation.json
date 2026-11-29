@@ -1,0 +1,26 @@
+{
+  "created_UTC": "2026-11-29T21:27:37.235042+00:00",
+  "normalized_field_MAT_roundtrip_passed": true,
+  "one_watt_power_reintegration_passed": true,
+  "LN_polygon_area_integration_passed": true,
+  "unchanged_native_xy_grids_confirmed": true,
+  "analytic_plane_wave_Pockels_factor_passed": true,
+  "global_optical_phase_invariance_passed": true,
+  "RF_voltage_polarity_passed": true,
+  "full_EO_tensor_rotation_passed": true,
+  "synthetic_RF_to_actual_optical_file_CLI_passed": true,
+  "wrong_voltage_convention_rejected": true,
+  "missing_LN_RF_coverage_rejected": true,
+  "slide_PDF_pages": 3,
+  "slides_visually_inspected": true,
+  "tests_use_synthetic_RF_not_physical_HFSS_results": true,
+  "actual_RF_fields_provided": false,
+  "actual_EO_coefficients_provided": false,
+  "physical_VpiL_calculated": false,
+  "RF_optical_overlap_convergence_certified": false,
+  "versions": {
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "matplotlib": "3.7.5"
+  }
+}

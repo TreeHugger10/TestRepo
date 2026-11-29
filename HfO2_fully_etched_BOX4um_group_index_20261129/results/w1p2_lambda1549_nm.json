@@ -1,0 +1,105 @@
+{
+  "complete": true,
+  "tag": "w1p2",
+  "width_um": 1.2,
+  "BOX_um": 4,
+  "wavelength_nm": 1549,
+  "native_mode": 7,
+  "neff_real": 2.032475439976205,
+  "neff_imag": 0.0001542157544107155,
+  "TE_fraction": 0.9997501533821659,
+  "correlation": 0.9999995742893282,
+  "local_correlation": 0.9999995756321778,
+  "runner_up_correlation": 2.6677388078318676e-16,
+  "returned_modes": 20,
+  "trial_modes": 20,
+  "LN_index_xyz_real": [
+    2.1388529865115724,
+    2.2126573822967734,
+    2.2126573822967734
+  ],
+  "candidates": [
+    {
+      "native_mode": 3,
+      "neff_real": 2.0477916172062534,
+      "neff_imag": -7.721300181738932e-17,
+      "TE_fraction": 1.0,
+      "correlation": 8.982174295036073e-27,
+      "local_correlation": 0.00014723904193338872
+    },
+    {
+      "native_mode": 4,
+      "neff_real": 2.036335988845893,
+      "neff_imag": -2.962594936292517e-17,
+      "TE_fraction": 1.0,
+      "correlation": 1.7086041990634143e-26,
+      "local_correlation": 0.007188276435085297
+    },
+    {
+      "native_mode": 5,
+      "neff_real": 2.034561555021321,
+      "neff_imag": 2.216903683793438e-17,
+      "TE_fraction": 1.0,
+      "correlation": 2.6677388078318676e-16,
+      "local_correlation": 0.9149964982579626
+    },
+    {
+      "native_mode": 6,
+      "neff_real": 2.0338093026396886,
+      "neff_imag": 5.274411430480211e-18,
+      "TE_fraction": 1.0,
+      "correlation": 6.642865840235711e-21,
+      "local_correlation": 2.107861155358413e-08
+    },
+    {
+      "native_mode": 7,
+      "neff_real": 2.032475439976205,
+      "neff_imag": 0.0001542157544107155,
+      "TE_fraction": 0.9997501533821659,
+      "correlation": 0.9999995742893282,
+      "local_correlation": 0.9999995756321778
+    },
+    {
+      "native_mode": 9,
+      "neff_real": 2.031550878093422,
+      "neff_imag": 4.979421504232791e-19,
+      "TE_fraction": 1.0,
+      "correlation": 5.791673138192376e-18,
+      "local_correlation": 0.9878094593219715
+    },
+    {
+      "native_mode": 10,
+      "neff_real": 2.0277815108697412,
+      "neff_imag": -3.384432217943539e-18,
+      "TE_fraction": 1.0,
+      "correlation": 6.6459815478528216e-21,
+      "local_correlation": 4.242370930165297e-10
+    },
+    {
+      "native_mode": 11,
+      "neff_real": 2.022492460649559,
+      "neff_imag": -1.597362305496495e-17,
+      "TE_fraction": 1.0,
+      "correlation": 1.7340365187238065e-21,
+      "local_correlation": 0.501155980108788
+    },
+    {
+      "native_mode": 14,
+      "neff_real": 2.015672779069962,
+      "neff_imag": 7.531318359060787e-17,
+      "TE_fraction": 1.0,
+      "correlation": 6.560918278004455e-21,
+      "local_correlation": 1.2594508218356736e-09
+    },
+    {
+      "native_mode": 16,
+      "neff_real": 2.0073067251509276,
+      "neff_imag": -2.1913195402884578e-16,
+      "TE_fraction": 1.0,
+      "correlation": 2.485597169222387e-23,
+      "local_correlation": 0.05953958344120622
+    }
+  ],
+  "reference": "4 um BOX 1550 nm tracked primary",
+  "created_UTC": "2026-11-29T20:48:54.533690+00:00"
+}
