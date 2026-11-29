@@ -1,0 +1,17 @@
+{
+  "coordinates": "MODE_absolute_m",
+  "components": "MODE_xyz",
+  "normalization": "per_1V_signal_minus_ground",
+  "voltage_convention": "peak_terminal_V",
+  "phasor_convention": "exp(-i*omega*t)",
+  "rf_material_sources": null,
+  "eo_tensor_source": null,
+  "crystal_domain_orientation": null,
+  "rf_slice_z_m": null,
+  "rf_mesh_description": null,
+  "native_HFSS_to_MODE_transform": null,
+  "terminal_voltage_reference_and_deembedding": null,
+  "conversion_from_native_HFSS_normalization": null,
+  "frequency_regime_clamped_or_unclamped_EO": null,
+  "note": "Template only. No RF fields or EO coefficients are supplied. Replace nulls and document actual conventions before calculation."
+}

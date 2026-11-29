@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "tag": "w1p2",
+  "width_um": 1.2,
+  "HfO2_normal_thickness_nm": 300,
+  "BOX_um": 4.7,
+  "wavelength_nm": 1551,
+  "seed": 1.9797586412412067,
+  "returned_modes": 20,
+  "runner_up_correlation": 9.061960326954713e-26,
+  "reference": "300 nm conformal 1550 nm primary",
+  "LN_index_xyz_real": [
+    2.1388249865290994,
+    2.2126209827017362,
+    2.2126209827017362
+  ],
+  "native_mode": 9,
+  "neff_real": 1.979597018150803,
+  "neff_imag": 2.391694035772607e-09,
+  "TE_fraction": 0.9974116419878284,
+  "LN_E2_fraction_nodal": 0.724068072437221,
+  "x_centroid_m": 1.9999999999999775e-05,
+  "correlation": 0.9999999152789494
+}

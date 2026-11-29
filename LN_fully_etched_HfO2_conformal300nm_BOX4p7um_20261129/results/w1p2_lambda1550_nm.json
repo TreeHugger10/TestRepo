@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "tag": "w1p2",
+  "width_um": 1.2,
+  "HfO2_normal_thickness_nm": 300,
+  "BOX_um": 4.7,
+  "wavelength_nm": 1550,
+  "seed": 2.0,
+  "returned_modes": 20,
+  "runner_up_correlation": 1.1892866401052585e-25,
+  "reference": "1.8 um HfO2 gap-fill primary",
+  "LN_index_xyz_real": [
+    2.138839,
+    2.212639,
+    2.212639
+  ],
+  "native_mode": 11,
+  "neff_real": 1.9797586412412067,
+  "neff_imag": 2.364741059964255e-09,
+  "TE_fraction": 0.9974144018049023,
+  "LN_E2_fraction_nodal": 0.7242316537977657,
+  "x_centroid_m": 1.999999999999993e-05,
+  "correlation": 0.6152578522331911,
+  "material_map_checks": {
+    "ridge": 2.138839,
+    "top_coating": 2.056,
+    "air_above": 1.0,
+    "floor_coating": 2.056,
+    "air_above_floor": 1.0,
+    "BOX": 1.444,
+    "Si": 3.476,
+    "side_coating": 2.056,
+    "air_outside_side": 1.0
+  }
+}

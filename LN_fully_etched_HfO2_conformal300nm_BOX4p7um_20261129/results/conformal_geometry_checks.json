@@ -1,0 +1,24 @@
+[
+  {
+    "tag": "w1p2",
+    "BOX_um": 4.7,
+    "LN_height_nm": 600.0,
+    "HfO2_top_normal_thickness_nm": 300,
+    "HfO2_sidewall_normal_thickness_nm": 300.0000000000006,
+    "HfO2_floor_thickness_nm": 300,
+    "rounded_top_corner_radii_nm": 300,
+    "passed": true,
+    "actual_material_map_BOX_and_Si_passed": true
+  },
+  {
+    "tag": "w1p6",
+    "BOX_um": 4.7,
+    "LN_height_nm": 600.0,
+    "HfO2_top_normal_thickness_nm": 300,
+    "HfO2_sidewall_normal_thickness_nm": 300.0000000000006,
+    "HfO2_floor_thickness_nm": 300,
+    "rounded_top_corner_radii_nm": 300,
+    "passed": true,
+    "actual_material_map_BOX_and_Si_passed": true
+  }
+]
